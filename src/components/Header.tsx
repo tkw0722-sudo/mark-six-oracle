@@ -1,4 +1,4 @@
-import { BellRing, BrainCircuit, Compass, History, Settings, Sparkles } from 'lucide-react'
+import { BellRing, BrainCircuit, Compass, Cpu, History, Settings, Sparkles } from 'lucide-react'
 import type { MainTab, UpcomingDrawInfo } from '../types/marksix'
 import { formatHKDWan } from '../utils/marksixConstants'
 
@@ -16,10 +16,11 @@ export const NAV_ITEMS: Array<{
   shortLabel: string
   icon: typeof BellRing
 }> = [
-  { id: 'jackpot', label: '頭獎提醒與 Bot', shortLabel: '頭獎提醒', icon: BellRing },
-  { id: 'history', label: '攪珠紀錄與統計', shortLabel: '歷史統計', icon: History },
-  { id: 'astra', label: 'ASTRA 6.3 預測回測', shortLabel: 'ASTRA 6.3', icon: BrainCircuit },
-  { id: 'metaphysics', label: '五行玄學預測', shortLabel: '玄學預測', icon: Compass },
+  { id: 'jackpot', label: '頭獎提醒', shortLabel: '頭獎提醒', icon: BellRing },
+  { id: 'history', label: '歷史統計', shortLabel: '歷史統計', icon: History },
+  { id: 'ai-forecast', label: 'AI 統計預測', shortLabel: 'AI 預測', icon: Cpu },
+  { id: 'astra', label: 'ASTRA 6.3 回測', shortLabel: 'ASTRA 6.3', icon: BrainCircuit },
+  { id: 'metaphysics', label: '玄學預測', shortLabel: '玄學預測', icon: Compass },
 ]
 
 export function Header({ activeTab, onSelectTab, onOpenSettings, upcoming, threshold }: HeaderProps) {
@@ -121,7 +122,7 @@ export function Header({ activeTab, onSelectTab, onOpenSettings, upcoming, thres
         aria-label="行動版功能選單"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.08] bg-obsidian-950/92 backdrop-blur-xl lg:hidden"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-4 px-2 py-1.5">
+        <div className="mx-auto grid max-w-xl grid-cols-5 px-1.5 py-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon
             const isActive = activeTab === item.id
@@ -131,14 +132,14 @@ export function Header({ activeTab, onSelectTab, onOpenSettings, upcoming, thres
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 className={[
-                  'relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors',
+                  'relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[10px] font-medium transition-colors sm:text-[11px]',
                   isActive ? 'text-gold-300' : 'text-slate-400 hover:text-slate-200',
                 ].join(' ')}
               >
                 <Icon className={`h-4 w-4 ${isActive ? 'text-gold-400' : 'text-slate-500'}`} />
-                <span>{item.shortLabel}</span>
+                <span className="truncate max-w-full">{item.shortLabel}</span>
                 {item.id === 'jackpot' && meetsAlert && (
-                  <span className="absolute top-1.5 right-[26%] h-1.5 w-1.5 rounded-full bg-gold-400" />
+                  <span className="absolute top-1.5 right-[22%] h-1.5 w-1.5 rounded-full bg-gold-400" />
                 )}
               </button>
             )

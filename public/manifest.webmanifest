@@ -1,0 +1,26 @@
+{
+  "name": "Mark Six Oracle｜六合彩數據與玄學分析站",
+  "short_name": "Mark Six Oracle",
+  "description": "香港六合彩官方 HKJC 即時同步、AI 多維統計預測、ASTRA 6.3 影片分析回測與五行玄學推算。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07090D",
+  "theme_color": "#07090D",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2307090D'/><circle cx='96' cy='96' r='74' fill='none' stroke='%23D4AF37' stroke-width='8'/><circle cx='96' cy='96' r='54' fill='%23D4AF37'/><text x='96' y='118' font-size='64' font-family='sans-serif' font-weight='800' fill='%2307090D' text-anchor='middle'>6</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%2307090D'/><circle cx='256' cy='256' r='198' fill='none' stroke='%23D4AF37' stroke-width='20'/><circle cx='256' cy='256' r='144' fill='%23D4AF37'/><text x='256' y='314' font-size='170' font-family='sans-serif' font-weight='800' fill='%2307090D' text-anchor='middle'>6</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

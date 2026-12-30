@@ -1,6 +1,6 @@
 export type WaveColor = 'red' | 'blue' | 'green'
 export type FiveElement = 'metal' | 'wood' | 'water' | 'fire' | 'earth'
-export type MainTab = 'jackpot' | 'history' | 'astra' | 'metaphysics'
+export type MainTab = 'jackpot' | 'history' | 'ai-forecast' | 'astra' | 'metaphysics'
 
 export interface MarkSixDraw {
   id: string // e.g., "26/137"

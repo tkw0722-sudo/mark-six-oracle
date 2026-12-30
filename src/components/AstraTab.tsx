@@ -73,7 +73,7 @@ export function AstraTab({
   aiWeights,
   onChangeAiWeights,
 }: AstraTabProps) {
-  const [subMode, setSubMode] = useState<'stats' | 'video'>('stats')
+  const [subMode, setSubMode] = useState<'stats' | 'video'>('video')
   const [videoUrl, setVideoUrl] = useState('')
   const [machineSetNote, setMachineSetNote] = useState('攪珠機 B 組 / 黃色膠球套裝 #3')
   const [transcriptNotes, setTranscriptNotes] = useState(

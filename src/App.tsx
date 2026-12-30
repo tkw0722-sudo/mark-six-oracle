@@ -1,5 +1,6 @@
 import { Loader2, RefreshCw } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { AiForecastPanel } from './components/AiForecastPanel'
 import { AstraTab } from './components/AstraTab'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -351,6 +352,23 @@ export function App() {
             onAddDraw={handleAddDraw}
             onImportDraws={handleImportDraws}
           />
+        )}
+
+        {activeTab === 'ai-forecast' && (
+          <div className="space-y-6 animate-tab-in">
+            <AiForecastPanel
+              upcoming={upcoming}
+              forecast={aiForecast}
+              windowOpt={aiWindow}
+              onChangeWindow={setAiWindow}
+              weights={aiWeights}
+              onChangeWeights={setAiWeights}
+              onLockCombo={(rec) => {
+                handleAddBacktest(rec)
+              }}
+              totalDrawsCount={draws.length}
+            />
+          </div>
         )}
 
         {activeTab === 'astra' && (

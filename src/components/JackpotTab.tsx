@@ -372,10 +372,10 @@ export function JackpotTab({
 
             <button
               type="button"
-              onClick={() => onNavigateTab('astra')}
+              onClick={() => onNavigateTab('ai-forecast')}
               className="btn-secondary shrink-0 border-gold-500/25 text-xs text-gold-200 hover:bg-gold-500/10"
             >
-              微調權重 / 3 套策略
+              開啟 AI 統計預測
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
