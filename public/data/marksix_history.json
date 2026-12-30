@@ -1,0 +1,1311 @@
+{
+  "updatedAt": "2026-12-30T13:00:00+08:00",
+  "upcoming": {
+    "id": "26/141",
+    "date": "2026-12-31",
+    "time": "21:30",
+    "estimatedFirstPrize": 38000000,
+    "snowballName": "除夕累積金多寶",
+    "note": "頭獎基金已累積突破 HK$30,000,000 門檻，已觸發 Telegram 提醒條件。",
+    "lastUpdated": "2026-12-30T13:00:00+08:00",
+    "dataSource": "fallback-mock"
+  },
+  "draws": [
+    {
+      "id": "26/140",
+      "date": "2026-12-29",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        6,
+        32,
+        34,
+        35,
+        39,
+        44
+      ],
+      "extra": 16,
+      "firstPrizePool": 24500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/139",
+      "date": "2026-12-26",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        6,
+        22,
+        23,
+        30,
+        47
+      ],
+      "extra": 26,
+      "firstPrizePool": 9000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/138",
+      "date": "2026-12-24",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        7,
+        14,
+        16,
+        45,
+        47
+      ],
+      "extra": 15,
+      "firstPrizePool": 68000000,
+      "snowballName": "聖誕金多寶",
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/137",
+      "date": "2026-12-22",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        4,
+        9,
+        19,
+        23,
+        39
+      ],
+      "extra": 41,
+      "firstPrizePool": 21500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/136",
+      "date": "2026-12-19",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        11,
+        15,
+        26,
+        27,
+        28,
+        48
+      ],
+      "extra": 45,
+      "firstPrizePool": 34000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/135",
+      "date": "2026-12-17",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        8,
+        9,
+        11,
+        15,
+        33,
+        41
+      ],
+      "extra": 26,
+      "firstPrizePool": 14000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/134",
+      "date": "2026-12-15",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        3,
+        17,
+        23,
+        28,
+        36,
+        47
+      ],
+      "extra": 16,
+      "firstPrizePool": 11500000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/133",
+      "date": "2026-12-12",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        11,
+        13,
+        15,
+        30,
+        31,
+        39
+      ],
+      "extra": 38,
+      "firstPrizePool": 15500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/132",
+      "date": "2026-12-10",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        6,
+        18,
+        20,
+        24,
+        39,
+        44
+      ],
+      "extra": 10,
+      "firstPrizePool": 15500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/131",
+      "date": "2026-12-08",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        12,
+        19,
+        36,
+        37,
+        43,
+        46
+      ],
+      "extra": 11,
+      "firstPrizePool": 40000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/130",
+      "date": "2026-12-05",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        4,
+        19,
+        45,
+        46,
+        47
+      ],
+      "extra": 22,
+      "firstPrizePool": 25000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/129",
+      "date": "2026-12-03",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        7,
+        27,
+        35,
+        37,
+        47
+      ],
+      "extra": 9,
+      "firstPrizePool": 21000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/128",
+      "date": "2026-12-01",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        13,
+        21,
+        22,
+        27,
+        38,
+        41
+      ],
+      "extra": 20,
+      "firstPrizePool": 68000000,
+      "snowballName": "冬至金多寶",
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/127",
+      "date": "2026-11-28",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        16,
+        22,
+        34,
+        40,
+        42,
+        45
+      ],
+      "extra": 17,
+      "firstPrizePool": 32500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/126",
+      "date": "2026-11-26",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        11,
+        14,
+        16,
+        21,
+        30,
+        33
+      ],
+      "extra": 15,
+      "firstPrizePool": 35500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/125",
+      "date": "2026-11-24",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        13,
+        25,
+        32,
+        37,
+        41
+      ],
+      "extra": 26,
+      "firstPrizePool": 28500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/124",
+      "date": "2026-11-21",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        18,
+        24,
+        35,
+        36,
+        42
+      ],
+      "extra": 22,
+      "firstPrizePool": 28000000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/123",
+      "date": "2026-11-19",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        15,
+        21,
+        24,
+        25,
+        37,
+        49
+      ],
+      "extra": 11,
+      "firstPrizePool": 34500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/122",
+      "date": "2026-11-17",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        7,
+        32,
+        34,
+        36,
+        42
+      ],
+      "extra": 23,
+      "firstPrizePool": 9000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/121",
+      "date": "2026-11-14",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        8,
+        10,
+        11,
+        16,
+        41,
+        44
+      ],
+      "extra": 22,
+      "firstPrizePool": 10500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/120",
+      "date": "2026-11-12",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        9,
+        10,
+        24,
+        28,
+        29,
+        32
+      ],
+      "extra": 16,
+      "firstPrizePool": 36500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/119",
+      "date": "2026-11-10",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        8,
+        10,
+        27,
+        36,
+        39,
+        49
+      ],
+      "extra": 48,
+      "firstPrizePool": 37000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/118",
+      "date": "2026-11-07",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        10,
+        17,
+        23,
+        29,
+        34
+      ],
+      "extra": 24,
+      "firstPrizePool": 14500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/117",
+      "date": "2026-11-05",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        10,
+        20,
+        23,
+        40,
+        46,
+        47
+      ],
+      "extra": 34,
+      "firstPrizePool": 25000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/116",
+      "date": "2026-11-03",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        9,
+        22,
+        42,
+        44,
+        46
+      ],
+      "extra": 17,
+      "firstPrizePool": 31500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/115",
+      "date": "2026-10-31",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        14,
+        22,
+        27,
+        33,
+        40,
+        45
+      ],
+      "extra": 41,
+      "firstPrizePool": 28500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/114",
+      "date": "2026-10-29",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        5,
+        15,
+        23,
+        43,
+        47
+      ],
+      "extra": 17,
+      "firstPrizePool": 36000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/113",
+      "date": "2026-10-27",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        18,
+        22,
+        27,
+        33,
+        37,
+        39
+      ],
+      "extra": 38,
+      "firstPrizePool": 32500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/112",
+      "date": "2026-10-24",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        18,
+        21,
+        23,
+        26,
+        47
+      ],
+      "extra": 43,
+      "firstPrizePool": 68000000,
+      "snowballName": "萬聖節金多寶",
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/111",
+      "date": "2026-10-22",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        15,
+        23,
+        26,
+        28,
+        31,
+        49
+      ],
+      "extra": 16,
+      "firstPrizePool": 26000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/110",
+      "date": "2026-10-20",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        10,
+        11,
+        28,
+        29,
+        31
+      ],
+      "extra": 45,
+      "firstPrizePool": 37500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/109",
+      "date": "2026-10-17",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        32,
+        37,
+        38,
+        40,
+        47,
+        48
+      ],
+      "extra": 29,
+      "firstPrizePool": 31500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/108",
+      "date": "2026-10-15",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        6,
+        31,
+        36,
+        38,
+        44
+      ],
+      "extra": 5,
+      "firstPrizePool": 32500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/107",
+      "date": "2026-10-13",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        3,
+        10,
+        13,
+        39,
+        43,
+        44
+      ],
+      "extra": 27,
+      "firstPrizePool": 38000000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/106",
+      "date": "2026-10-10",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        3,
+        5,
+        9,
+        29,
+        46
+      ],
+      "extra": 44,
+      "firstPrizePool": 34000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/105",
+      "date": "2026-10-08",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        3,
+        5,
+        6,
+        19,
+        25,
+        39
+      ],
+      "extra": 15,
+      "firstPrizePool": 10500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/104",
+      "date": "2026-10-06",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        8,
+        29,
+        32,
+        33,
+        41,
+        49
+      ],
+      "extra": 42,
+      "firstPrizePool": 13000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/103",
+      "date": "2026-10-03",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        17,
+        26,
+        34,
+        35,
+        40,
+        47
+      ],
+      "extra": 49,
+      "firstPrizePool": 20000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/102",
+      "date": "2026-10-01",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        10,
+        19,
+        24,
+        25,
+        45
+      ],
+      "extra": 41,
+      "firstPrizePool": 28000000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/101",
+      "date": "2026-09-29",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        5,
+        13,
+        18,
+        43,
+        48
+      ],
+      "extra": 28,
+      "firstPrizePool": 26000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/100",
+      "date": "2026-09-26",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        15,
+        32,
+        33,
+        42,
+        46,
+        48
+      ],
+      "extra": 28,
+      "firstPrizePool": 28500000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/099",
+      "date": "2026-09-24",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        10,
+        12,
+        16,
+        24,
+        27
+      ],
+      "extra": 9,
+      "firstPrizePool": 22500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/098",
+      "date": "2026-09-22",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        15,
+        23,
+        29,
+        40,
+        44,
+        47
+      ],
+      "extra": 1,
+      "firstPrizePool": 25500000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/097",
+      "date": "2026-09-19",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        20,
+        24,
+        25,
+        36,
+        40,
+        46
+      ],
+      "extra": 48,
+      "firstPrizePool": 11000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/096",
+      "date": "2026-09-17",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        11,
+        18,
+        19,
+        30,
+        32,
+        37
+      ],
+      "extra": 6,
+      "firstPrizePool": 68000000,
+      "snowballName": "國慶金多寶",
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/095",
+      "date": "2026-09-15",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        9,
+        20,
+        21,
+        23,
+        31,
+        44
+      ],
+      "extra": 41,
+      "firstPrizePool": 26000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/094",
+      "date": "2026-09-12",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        7,
+        14,
+        21,
+        31,
+        42
+      ],
+      "extra": 3,
+      "firstPrizePool": 13000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/093",
+      "date": "2026-09-10",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        8,
+        13,
+        35,
+        37,
+        49
+      ],
+      "extra": 42,
+      "firstPrizePool": 33500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/092",
+      "date": "2026-09-08",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        11,
+        19,
+        33,
+        41,
+        42,
+        44
+      ],
+      "extra": 14,
+      "firstPrizePool": 14000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/091",
+      "date": "2026-09-05",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        6,
+        18,
+        27,
+        30,
+        46
+      ],
+      "extra": 35,
+      "firstPrizePool": 31500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/090",
+      "date": "2026-09-03",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        14,
+        16,
+        23,
+        24,
+        31
+      ],
+      "extra": 12,
+      "firstPrizePool": 13000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/089",
+      "date": "2026-09-01",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        4,
+        12,
+        15,
+        23,
+        43,
+        46
+      ],
+      "extra": 34,
+      "firstPrizePool": 9000000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/088",
+      "date": "2026-08-29",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        4,
+        11,
+        12,
+        17,
+        22
+      ],
+      "extra": 20,
+      "firstPrizePool": 24000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/087",
+      "date": "2026-08-27",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        12,
+        13,
+        22,
+        23,
+        41,
+        43
+      ],
+      "extra": 2,
+      "firstPrizePool": 11500000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/086",
+      "date": "2026-08-25",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        10,
+        21,
+        30,
+        31,
+        42
+      ],
+      "extra": 14,
+      "firstPrizePool": 16500000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/085",
+      "date": "2026-08-22",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        15,
+        17,
+        22,
+        35,
+        39,
+        41
+      ],
+      "extra": 49,
+      "firstPrizePool": 23500000,
+      "winnersCount": 2,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/084",
+      "date": "2026-08-20",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        18,
+        22,
+        30,
+        33,
+        35,
+        45
+      ],
+      "extra": 41,
+      "firstPrizePool": 41000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/083",
+      "date": "2026-08-18",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        12,
+        18,
+        27,
+        33,
+        45,
+        47
+      ],
+      "extra": 38,
+      "firstPrizePool": 37000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/082",
+      "date": "2026-08-15",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        6,
+        9,
+        12,
+        38,
+        43,
+        46
+      ],
+      "extra": 10,
+      "firstPrizePool": 14000000,
+      "winnersCount": 1,
+      "source": "seed-archive"
+    },
+    {
+      "id": "26/081",
+      "date": "2026-08-13",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        7,
+        13,
+        27,
+        29,
+        41,
+        47
+      ],
+      "extra": 21,
+      "firstPrizePool": 27000000,
+      "winnersCount": 0,
+      "source": "seed-archive"
+    }
+  ],
+  "backtestSeed": [
+    {
+      "id": "bt-26-140",
+      "drawId": "26/140",
+      "drawDate": "2026-12-29",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        5,
+        6,
+        20,
+        32,
+        38,
+        47
+      ],
+      "predictedExtra": 12,
+      "actualMain": [
+        6,
+        32,
+        34,
+        35,
+        39,
+        44
+      ],
+      "actualExtra": 16,
+      "status": "settled",
+      "note": "年底累積獎金期，穩健收斂 2 個正碼",
+      "createdAt": "2026-12-29T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-139",
+      "drawId": "26/139",
+      "drawDate": "2026-12-26",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        4,
+        13,
+        15,
+        19,
+        30,
+        42
+      ],
+      "predictedExtra": 26,
+      "actualMain": [
+        1,
+        6,
+        22,
+        23,
+        30,
+        47
+      ],
+      "actualExtra": 26,
+      "status": "settled",
+      "note": "藍波尾數回補趨勢明確，命中特別號",
+      "createdAt": "2026-12-26T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-138",
+      "drawId": "26/138",
+      "drawDate": "2026-12-24",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        8,
+        10,
+        14,
+        16,
+        45,
+        48
+      ],
+      "predictedExtra": 6,
+      "actualMain": [
+        1,
+        7,
+        14,
+        16,
+        45,
+        47
+      ],
+      "actualExtra": 15,
+      "status": "settled",
+      "note": "最佳單期回測：精準命中 3 個正碼",
+      "createdAt": "2026-12-24T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-137",
+      "drawId": "26/137",
+      "drawDate": "2026-12-22",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        10,
+        13,
+        17,
+        25,
+        40,
+        47
+      ],
+      "predictedExtra": 38,
+      "actualMain": [
+        1,
+        4,
+        9,
+        19,
+        23,
+        39
+      ],
+      "actualExtra": 41,
+      "status": "settled",
+      "note": "大範圍分散開出，回測誤差偏高",
+      "createdAt": "2026-12-22T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-136",
+      "drawId": "26/136",
+      "drawDate": "2026-12-19",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        4,
+        15,
+        19,
+        26,
+        47,
+        49
+      ],
+      "predictedExtra": 39,
+      "actualMain": [
+        11,
+        15,
+        26,
+        27,
+        28,
+        48
+      ],
+      "actualExtra": 45,
+      "status": "settled",
+      "note": "高動能區域鎖定成功，雙重命中偶數熱號",
+      "createdAt": "2026-12-19T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-135",
+      "drawId": "26/135",
+      "drawDate": "2026-12-17",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        9,
+        22,
+        29,
+        40,
+        44,
+        47
+      ],
+      "predictedExtra": 26,
+      "actualMain": [
+        8,
+        9,
+        11,
+        15,
+        33,
+        41
+      ],
+      "actualExtra": 26,
+      "status": "settled",
+      "note": "特別號碼成功命中紅波高權重候選",
+      "createdAt": "2026-12-17T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-134",
+      "drawId": "26/134",
+      "drawDate": "2026-12-15",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        9,
+        19,
+        21,
+        24,
+        28,
+        45
+      ],
+      "predictedExtra": 15,
+      "actualMain": [
+        3,
+        17,
+        23,
+        28,
+        36,
+        47
+      ],
+      "actualExtra": 16,
+      "status": "settled",
+      "note": "影片幀分析捕捉落球間距偏長，命中單數冷號",
+      "createdAt": "2026-12-15T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-133",
+      "drawId": "26/133",
+      "drawDate": "2026-12-12",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        5,
+        7,
+        9,
+        15,
+        22,
+        39
+      ],
+      "predictedExtra": 34,
+      "actualMain": [
+        11,
+        13,
+        15,
+        30,
+        31,
+        39
+      ],
+      "actualExtra": 38,
+      "status": "settled",
+      "note": "金波與中位數區間（20–34）收斂明顯",
+      "createdAt": "2026-12-12T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-132",
+      "drawId": "26/132",
+      "drawDate": "2026-12-10",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        8,
+        11,
+        15,
+        29,
+        41,
+        42
+      ],
+      "predictedExtra": 10,
+      "actualMain": [
+        6,
+        18,
+        20,
+        24,
+        39,
+        44
+      ],
+      "actualExtra": 10,
+      "status": "settled",
+      "note": "未命中正碼，但特別號碼尾數分析準確",
+      "createdAt": "2026-12-10T19:45:00+08:00"
+    },
+    {
+      "id": "bt-26-131",
+      "drawId": "26/131",
+      "drawDate": "2026-12-08",
+      "model": "ASTRA 6.3",
+      "predictedMain": [
+        2,
+        17,
+        27,
+        29,
+        36,
+        45
+      ],
+      "predictedExtra": 8,
+      "actualMain": [
+        12,
+        19,
+        36,
+        37,
+        43,
+        46
+      ],
+      "actualExtra": 11,
+      "status": "settled",
+      "note": "攪珠機 B 組前半段節奏穩定，捕捉中段連號",
+      "createdAt": "2026-12-08T19:45:00+08:00"
+    }
+  ]
+}

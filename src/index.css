@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    background-color: #07090D;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    background-color: #07090D;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(212, 175, 55, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 95% 10%, rgba(59, 142, 234, 0.05), transparent 60%);
+    background-attachment: fixed;
+    color: #E8ECF2;
+    min-height: 100vh;
+  }
+
+  /* Tabular numbers for lottery digits, currencies, and metrics */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .surface-panel {
+    @apply rounded-2xl bg-obsidian-900/90 border border-white/[0.06] shadow-surface backdrop-blur-md;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 40%);
+  }
+
+  .surface-subpanel {
+    @apply rounded-xl bg-obsidian-850/90 border border-white/[0.055];
+  }
+
+  .surface-gold {
+    @apply rounded-2xl border border-gold-500/25 shadow-goldSoft;
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.09) 0%, rgba(12, 16, 23, 0.96) 52%, rgba(20, 27, 39, 0.94) 100%);
+  }
+
+  .control-input {
+    @apply w-full rounded-xl bg-obsidian-950/80 border border-white/10 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition-colors focus:border-gold-500/60 focus:ring-2 focus:ring-gold-500/15;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-400 to-gold-600 px-4 py-2.5 text-sm font-semibold text-obsidian-950 shadow-sm transition-all hover:from-gold-300 hover:to-gold-500 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-750 border border-white/10 px-4 py-2.5 text-sm font-medium text-slate-200 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Authentic ceramic-gloss HKJC Mark Six wave ball styling */
+  .ball-red {
+    background: radial-gradient(circle at 32% 28%, #ff8b92 0%, #e14d56 42%, #9e1f28 100%);
+    box-shadow: 0 4px 12px -2px rgba(225, 77, 86, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+
+  .ball-blue {
+    background: radial-gradient(circle at 32% 28%, #85c2ff 0%, #3b8eea 42%, #185199 100%);
+    box-shadow: 0 4px 12px -2px rgba(59, 142, 234, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+
+  .ball-green {
+    background: radial-gradient(circle at 32% 28%, #7be8b3 0%, #22b573 42%, #106c43 100%);
+    box-shadow: 0 4px 12px -2px rgba(34, 181, 115, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232F42;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33435c;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-in {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,42 @@
+name: Weekly Mark Six Update & Jackpot Alert
+
+on:
+  # Tue, Thu, Sat at 14:15 UTC = 22:15 HKT (after 21:30 HKT draw)
+  schedule:
+    - cron: '15 14 * * 2,4,6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch latest Mark Six draws & check >30M jackpot alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JACKPOT_THRESHOLD: ${{ secrets.JACKPOT_THRESHOLD || '30000000' }}
+          MARKSIX_FEED_URL: ${{ secrets.MARKSIX_FEED_URL }}
+        run: node scripts/update_marksix.mjs
+
+      - name: Commit and push updated JSON dataset if changed
+        run: |
+          if [ -n "$(git status --porcelain public/data/marksix_history.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/marksix_history.json
+            git commit -m "chore(data): update marksix_history.json [skip ci]"
+            git push
+          else
+            echo "No changes to public/data/marksix_history.json"
+          fi
