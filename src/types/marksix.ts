@@ -3,22 +3,30 @@ export type FiveElement = 'metal' | 'wood' | 'water' | 'fire' | 'earth'
 export type MainTab = 'jackpot' | 'history' | 'astra' | 'metaphysics'
 
 export interface MarkSixDraw {
-  id: string // e.g., "26/140"
+  id: string // e.g., "26/137"
+  officialId?: string // e.g., "2026137N"
   date: string // ISO date "YYYY-MM-DD"
   drawTime?: string // "21:30 HKT"
   numbers: number[] // 6 sorted main numbers (1-49)
   extra: number // 1 extra number (特別號碼)
-  firstPrizePool?: number // HKD
+  firstPrizePool?: number // HKD (HKJC derivedFirstPrizeDiv)
+  firstPrizeDividend?: number // HKD paid per winning unit (0 if rolled over)
+  jackpot?: number // HKD rolled jackpot / snowball
+  turnover?: number // HKD total investment
   snowballName?: string
-  winnersCount?: number
+  winnersCount?: number // HKD winning units (0.5 = half unit)
   source?: string
 }
 
 export interface UpcomingDrawInfo {
-  id: string
+  id: string // e.g., "27/001 SBD"
+  officialId?: string // e.g., "20271N"
   date: string // "YYYY-MM-DD"
   time: string // "21:30"
+  stopSellingTime?: string // "21:15"
   estimatedFirstPrize: number // HKD
+  jackpotAmount?: number // HKD snowball / rolled jackpot
+  turnover?: number // HKD live sales turnover
   snowballName?: string
   note?: string
   lastUpdated: string
@@ -56,7 +64,7 @@ export interface AstraAnalysisResult {
 
 export interface BacktestRecord {
   id: string
-  drawId: string // e.g., "26/140"
+  drawId: string // e.g., "26/137"
   drawDate: string
   model: string
   predictedMain: number[]
@@ -70,6 +78,7 @@ export interface BacktestRecord {
 
 export interface MarkSixDataset {
   updatedAt: string
+  sourceUrl?: string
   upcoming: UpcomingDrawInfo
   draws: MarkSixDraw[]
   backtestSeed: BacktestRecord[]

@@ -12,6 +12,7 @@ import {
   reconcileBacktestsWithDraws,
   saveAstraConfig,
 } from './services/astraClient'
+import { fetchLiveHkjcData } from './services/hkjcClient'
 import { loadTelegramConfig, saveTelegramConfig } from './services/telegramClient'
 import type {
   AstraAnalysisResult,
@@ -26,16 +27,18 @@ import type {
 import { calculateMetaphysics } from './utils/metaphysics'
 import { mergeDraws } from './utils/stats'
 
-const DRAWS_OVERRIDE_KEY = 'marksix_oracle_custom_draws_v1'
-const BACKTESTS_KEY = 'marksix_oracle_backtests_v1'
-const UPCOMING_KEY = 'marksix_oracle_upcoming_v1'
-const ASTRA_LAST_KEY = 'marksix_oracle_astra_last_v1'
+const DRAWS_OVERRIDE_KEY = 'marksix_oracle_custom_draws_v2'
+const BACKTESTS_KEY = 'marksix_oracle_backtests_v2'
+const UPCOMING_KEY = 'marksix_oracle_upcoming_v2'
+const ASTRA_LAST_KEY = 'marksix_oracle_astra_last_v2'
 
 export function App() {
   const [activeTab, setActiveTab] = useState<MainTab>('jackpot')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
+  const [syncingHkjc, setSyncingHkjc] = useState(false)
+  const [syncStatus, setSyncStatus] = useState<{ ok: boolean; text: string } | null>(null)
 
   const [draws, setDraws] = useState<MarkSixDraw[]>([])
   const [upcoming, setUpcoming] = useState<UpcomingDrawInfo | null>(null)
@@ -52,9 +55,57 @@ export function App() {
   })
 
   // Metaphysics interactive date/time & birth year state
-  const [metaDate, setMetaDate] = useState('2026-12-31')
+  const [metaDate, setMetaDate] = useState('2027-01-02')
   const [metaTime, setMetaTime] = useState('21:30')
   const [birthYear, setBirthYear] = useState('')
+
+  const syncWithHkjcLive = async (
+    baseDraws?: MarkSixDraw[],
+    baseBacktests?: BacktestRecord[],
+    silent = false
+  ) => {
+    setSyncingHkjc(true)
+    if (!silent) setSyncStatus(null)
+    try {
+      const live = await fetchLiveHkjcData(telegramConfig.threshold)
+      if (live.draws.length > 0) {
+        const merged = mergeDraws(baseDraws ?? draws, live.draws)
+        setDraws(merged)
+        localStorage.setItem(DRAWS_OVERRIDE_KEY, JSON.stringify(merged))
+        const reconciled = reconcileBacktestsWithDraws(baseBacktests ?? backtests, merged)
+        setBacktests(reconciled)
+        localStorage.setItem(BACKTESTS_KEY, JSON.stringify(reconciled))
+      }
+      if (live.upcoming) {
+        setUpcoming(live.upcoming)
+        localStorage.setItem(UPCOMING_KEY, JSON.stringify(live.upcoming))
+        setMetaDate(live.upcoming.date)
+        setMetaTime(live.upcoming.time)
+      }
+      if (!silent) {
+        setSyncStatus({
+          ok: true,
+          text: live.upcoming
+            ? `已同步 HKJC 官方最新數據：下期 ${live.upcoming.id}（${live.upcoming.date}）`
+            : `已同步最新 ${live.draws.length} 期 HKJC 開獎結果`,
+        })
+        window.setTimeout(() => setSyncStatus(null), 4000)
+      }
+    } catch (err) {
+      if (!silent) {
+        setSyncStatus({
+          ok: false,
+          text:
+            err instanceof Error
+              ? `暫時未能連線 HKJC（${err.message}），正顯示已驗證存檔數據。`
+              : '暫時未能連線 HKJC，正顯示已驗證存檔數據。',
+        })
+        window.setTimeout(() => setSyncStatus(null), 4500)
+      }
+    } finally {
+      setSyncingHkjc(false)
+    }
+  }
 
   const loadSeedDataset = async (ignoreCache = false) => {
     setLoading(true)
@@ -78,7 +129,10 @@ export function App() {
           }
           const cachedUpcoming = localStorage.getItem(UPCOMING_KEY)
           if (cachedUpcoming) {
-            finalUpcoming = JSON.parse(cachedUpcoming) as UpcomingDrawInfo
+            const parsed = JSON.parse(cachedUpcoming) as UpcomingDrawInfo
+            if (parsed.lastUpdated >= dataset.upcoming.lastUpdated) {
+              finalUpcoming = parsed
+            }
           }
           const cachedBt = localStorage.getItem(BACKTESTS_KEY)
           if (cachedBt) {
@@ -95,9 +149,12 @@ export function App() {
       setBacktests(reconciled)
       setMetaDate(finalUpcoming.date)
       setMetaTime(finalUpcoming.time)
+      setLoading(false)
+
+      // Silent live sync with HKJC official GraphQL endpoint (CORS-enabled)
+      void syncWithHkjcLive(finalDraws, reconciled, true)
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : '資料載入失敗，請重試。')
-    } finally {
       setLoading(false)
     }
   }
@@ -218,6 +275,9 @@ export function App() {
             metaMain={metaReading.recommendedMain}
             metaExtra={metaReading.recommendedExtra}
             onNavigateTab={setActiveTab}
+            syncingHkjc={syncingHkjc}
+            syncStatus={syncStatus}
+            onSyncHkjc={() => void syncWithHkjcLive(draws, backtests, false)}
           />
         )}
 

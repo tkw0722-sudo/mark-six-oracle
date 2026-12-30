@@ -7,7 +7,9 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  ExternalLink,
   KeyRound,
+  RefreshCw,
   Send,
   ShieldCheck,
   Terminal,
@@ -33,6 +35,9 @@ interface JackpotTabProps {
   metaMain?: number[]
   metaExtra?: number
   onNavigateTab: (tab: MainTab) => void
+  syncingHkjc?: boolean
+  syncStatus?: { ok: boolean; text: string } | null
+  onSyncHkjc?: () => void
 }
 
 function getCountdown(dateStr: string, timeStr: string) {
@@ -55,6 +60,9 @@ export function JackpotTab({
   metaMain,
   metaExtra,
   onNavigateTab,
+  syncingHkjc = false,
+  syncStatus = null,
+  onSyncHkjc,
 }: JackpotTabProps) {
   const [countdown, setCountdown] = useState(() => getCountdown(upcoming.date, upcoming.time))
   const [copiedKey, setCopiedKey] = useState<'msg' | 'guide' | null>(null)
@@ -158,6 +166,28 @@ export function JackpotTab({
               </div>
             </div>
 
+            {/* Real HKJC Pool Breakdown */}
+            {(upcoming.jackpotAmount || upcoming.turnover) && (
+              <div className="flex flex-wrap gap-2.5 text-xs">
+                {typeof upcoming.jackpotAmount === 'number' && upcoming.jackpotAmount > 0 && (
+                  <div className="rounded-xl border border-gold-400/20 bg-obsidian-950/70 px-3 py-2">
+                    <span className="text-slate-400">金多寶／多寶：</span>
+                    <span className="font-mono font-semibold text-gold-200 tabular-nums">
+                      {formatHKD(upcoming.jackpotAmount)}
+                    </span>
+                  </div>
+                )}
+                {typeof upcoming.turnover === 'number' && upcoming.turnover > 0 && (
+                  <div className="rounded-xl border border-white/[0.08] bg-obsidian-950/70 px-3 py-2">
+                    <span className="text-slate-400">暫時總投注額：</span>
+                    <span className="font-mono font-semibold text-slate-100 tabular-nums">
+                      {formatHKD(upcoming.turnover)}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Threshold progress bar */}
             <div className="max-w-xl space-y-1.5">
               <div className="flex items-center justify-between text-xs text-slate-400">
@@ -178,6 +208,19 @@ export function JackpotTab({
               </div>
             </div>
 
+            {syncStatus && (
+              <div
+                role="status"
+                className={`max-w-xl rounded-xl border px-3 py-2 text-xs ${
+                  syncStatus.ok
+                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+                    : 'border-amber-500/30 bg-amber-500/10 text-amber-200'
+                }`}
+              >
+                {syncStatus.text}
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button type="button" onClick={() => onNavigateTab('astra')} className="btn-primary">
                 開啟 ASTRA 6.3 分析
@@ -186,6 +229,37 @@ export function JackpotTab({
               <button type="button" onClick={() => onNavigateTab('metaphysics')} className="btn-secondary">
                 查看本期五行玄學
               </button>
+              {onSyncHkjc && (
+                <button
+                  id="sync-hkjc-btn"
+                  type="button"
+                  onClick={onSyncHkjc}
+                  disabled={syncingHkjc}
+                  className="btn-secondary border-gold-500/25 text-gold-200 hover:bg-gold-500/10"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${syncingHkjc ? 'animate-spin' : ''}`} />
+                  {syncingHkjc ? '同步中...' : '同步 HKJC'}
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+              <a
+                href="https://bet.hkjc.com/en/marksix"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-gold-300 transition-colors"
+              >
+                HKJC 官方六合彩 <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href="https://www.lotteryextreme.com/marksix/statistics"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-gold-300 transition-colors"
+              >
+                LotteryExtreme 統計參考 <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           </div>
 
@@ -197,12 +271,16 @@ export function JackpotTab({
                   <Clock className="h-3.5 w-3.5 text-gold-400" />
                   下期攪珠時間（HKT）
                 </span>
-                <span className="text-[11px] font-medium text-slate-500">
+                <span
+                  className={`text-[11px] font-medium ${
+                    upcoming.dataSource === 'live-api' ? 'text-emerald-400' : 'text-slate-400'
+                  }`}
+                >
                   {upcoming.dataSource === 'live-api'
-                    ? '即時來源'
+                    ? 'HKJC 官方同步'
                     : upcoming.dataSource === 'manual'
                     ? '手動更新'
-                    : '範例預設'}
+                    : '存檔預設'}
                 </span>
               </div>
 
@@ -211,7 +289,9 @@ export function JackpotTab({
                   {formatShortDate(upcoming.date)}{' '}
                   <span className="text-base font-medium text-gold-300">{getWeekdayZh(upcoming.date)}</span>
                 </p>
-                <p className="mt-0.5 font-mono text-sm text-slate-400">{upcoming.time} 香港時間攪珠</p>
+                <p className="mt-0.5 font-mono text-xs text-slate-400 sm:text-sm">
+                  {upcoming.time} 攪珠 · 截止投注 {upcoming.stopSellingTime || '21:15'} HKT
+                </p>
               </div>
 
               <div className="grid grid-cols-4 gap-2 text-center">
@@ -544,9 +624,9 @@ export function JackpotTab({
             </pre>
             <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
               <span className="rounded-md border border-white/[0.08] bg-obsidian-850 px-2 py-0.5 font-mono">
-                cron: 15 14 * * 2,4,6
+                cron: 25 14 * * 0,2,4,6 · 30 1 * * *
               </span>
-              <span>逢星期二、四、六 22:15 HKT 自動更新 JSON 並判斷是否發送 Telegram 警報</span>
+              <span>逢二、四、六、日 22:25 HKT 攪珠後＋每日 09:30 HKT 自動從 HKJC 同步下期日期及估計頭獎</span>
             </div>
           </section>
         </div>

@@ -1,10 +1,17 @@
 name: Weekly Mark Six Update & Jackpot Alert
 
 on:
-  # Tue, Thu, Sat at 14:15 UTC = 22:15 HKT (after 21:30 HKT draw)
+  # 1) Tue, Thu, Sat, Sun at 14:25 UTC = 22:25 HKT (after 21:30 HKT draw & payout declaration)
+  # 2) Daily at 01:30 UTC = 09:30 HKT (sync updated next-draw estimated jackpot & snowball turnover)
   schedule:
-    - cron: '15 14 * * 2,4,6'
+    - cron: '25 14 * * 0,2,4,6'
+    - cron: '30 1 * * *'
   workflow_dispatch:
+    inputs:
+      force_notify:
+        description: '強制發送 Telegram 通知（忽略重複提醒保護）'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -21,12 +28,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Fetch latest Mark Six draws & check >30M jackpot alert
+      - name: Fetch real HKJC Mark Six draws, next draw date & estimated prize
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JACKPOT_THRESHOLD: ${{ secrets.JACKPOT_THRESHOLD || '30000000' }}
-          MARKSIX_FEED_URL: ${{ secrets.MARKSIX_FEED_URL }}
+          MARKSIX_LAST_N: '100'
+          FORCE_NOTIFY: ${{ github.event.inputs.force_notify || 'false' }}
         run: node scripts/update_marksix.mjs
 
       - name: Commit and push updated JSON dataset if changed
@@ -35,7 +43,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add public/data/marksix_history.json
-            git commit -m "chore(data): update marksix_history.json [skip ci]"
+            git commit -m "chore(data): sync latest HKJC Mark Six draw & next jackpot [skip ci]"
             git push
           else
             echo "No changes to public/data/marksix_history.json"

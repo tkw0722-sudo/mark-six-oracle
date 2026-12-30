@@ -66,12 +66,15 @@ export function buildTelegramMessage(params: {
   }
 
   const lines = [
-    `🔮 【Mark Six Oracle · 六合彩數據分析站】`,
+    `🔮 【Mark Six Oracle · HKJC 官方頭獎情報】`,
     `${badge}`,
     ``,
     `📅 下期攪珠：${upcoming.date}（${getWeekdayZh(upcoming.date)}）${upcoming.time} HKT`,
+    `⏰ 截止投注：${upcoming.stopSellingTime || '21:15'} HKT`,
     `🎫 攪珠期數：${upcoming.id}${upcoming.snowballName ? `｜${upcoming.snowballName}` : ''}`,
     `💰 估計頭獎基金：${formatHKD(upcoming.estimatedFirstPrize)}（約 ${formatHKDWan(upcoming.estimatedFirstPrize)}）`,
+    ...(upcoming.jackpotAmount ? [`🏆 金多寶 / 多寶：${formatHKD(upcoming.jackpotAmount)}`] : []),
+    ...(upcoming.turnover ? [`📈 暫時總投注額：${formatHKD(upcoming.turnover)}`] : []),
     `🎯 提醒門檻：${formatHKDWan(config.threshold)}（${meets ? '已達標 ✅' : '未達門檻'}）`,
   ]
 
