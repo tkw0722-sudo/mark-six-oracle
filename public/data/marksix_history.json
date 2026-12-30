@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:31:35.890Z",
+  "updatedAt": "2026-12-30T14:33:39.334Z",
   "upcoming": {
     "id": "27/001 SBD",
     "officialId": "20271N",
@@ -11,7 +11,7 @@
     "turnover": 74659240,
     "snowballName": "新年金多寶",
     "note": "HKJC 官方估計頭獎基金達 HK$128,000,000（已突破 3,000 萬 門檻）。",
-    "lastUpdated": "2026-12-30T14:31:35.888Z",
+    "lastUpdated": "2026-12-30T14:33:39.333Z",
     "dataSource": "live-api"
   },
   "draws": [
@@ -2902,6 +2902,424 @@
       "snowballName": "新年金多寶",
       "winnersCount": 1.5,
       "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/125",
+      "officialId": "2025125N",
+      "date": "2025-11-25",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        2,
+        17,
+        35,
+        37,
+        48
+      ],
+      "extra": 8,
+      "firstPrizePool": 68000000,
+      "turnover": 156858434,
+      "jackpot": 53269904,
+      "firstPrizeDividend": 0,
+      "snowballName": "幸運二金多寶",
+      "winnersCount": 0,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/117",
+      "officialId": "2025117N",
+      "date": "2025-11-04",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        19,
+        20,
+        26,
+        28,
+        39,
+        44
+      ],
+      "extra": 4,
+      "firstPrizePool": 68000000,
+      "turnover": 159489015,
+      "jackpot": 50000000,
+      "firstPrizeDividend": 34096060,
+      "snowballName": "幸運二金多寶",
+      "winnersCount": 2,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/107",
+      "officialId": "2025107N",
+      "date": "2025-10-06",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        15,
+        17,
+        19,
+        23,
+        24,
+        34
+      ],
+      "extra": 33,
+      "firstPrizePool": 80000000,
+      "turnover": 207006912,
+      "jackpot": 60000000,
+      "firstPrizeDividend": 54640510,
+      "snowballName": "中秋金多寶",
+      "winnersCount": 1.5,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/097",
+      "officialId": "202597N",
+      "date": "2025-09-06",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        6,
+        19,
+        22,
+        23,
+        34,
+        43
+      ],
+      "extra": 11,
+      "firstPrizePool": 80000000,
+      "turnover": 165747171,
+      "jackpot": 60000000,
+      "firstPrizeDividend": 78176980,
+      "snowballName": "開鑼金多寶",
+      "winnersCount": 0.5,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/081",
+      "officialId": "202581N",
+      "date": "2025-07-26",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        19,
+        22,
+        25,
+        32,
+        33,
+        45
+      ],
+      "extra": 36,
+      "firstPrizePool": 50000000,
+      "turnover": 135181179,
+      "jackpot": 38000000,
+      "firstPrizeDividend": 53095300,
+      "snowballName": "暑期金多寶",
+      "winnersCount": 1,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/066",
+      "officialId": "202566N",
+      "date": "2025-06-17",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        19,
+        30,
+        40,
+        44,
+        45
+      ],
+      "extra": 26,
+      "firstPrizePool": 50000000,
+      "turnover": 129687177,
+      "jackpot": 38000000,
+      "firstPrizeDividend": 52649310,
+      "snowballName": "幸運二金多寶",
+      "winnersCount": 1,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/059",
+      "officialId": "202559N",
+      "date": "2025-05-29",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        6,
+        16,
+        21,
+        24,
+        35
+      ],
+      "extra": 33,
+      "firstPrizePool": 50000000,
+      "turnover": 159379031,
+      "jackpot": 38000000,
+      "firstPrizeDividend": 55487500,
+      "snowballName": "端午金多寶",
+      "winnersCount": 1,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/043",
+      "officialId": "202543N",
+      "date": "2025-04-19",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        1,
+        11,
+        24,
+        37,
+        45,
+        49
+      ],
+      "extra": 22,
+      "firstPrizePool": 50000000,
+      "turnover": 124952608,
+      "jackpot": 38000000,
+      "firstPrizeDividend": 34252320,
+      "snowballName": "復活節金多寶",
+      "winnersCount": 1.5,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/011",
+      "officialId": "202511N",
+      "date": "2025-02-02",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        14,
+        18,
+        30,
+        36,
+        40,
+        42
+      ],
+      "extra": 1,
+      "firstPrizePool": 188000000,
+      "turnover": 380697962,
+      "jackpot": 150000000,
+      "firstPrizeDividend": 193762620,
+      "snowballName": "新春金多寶",
+      "winnersCount": 1,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "25/001",
+      "officialId": "20251N",
+      "date": "2025-01-02",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        9,
+        23,
+        42,
+        44,
+        45,
+        46
+      ],
+      "extra": 22,
+      "firstPrizePool": 100000000,
+      "turnover": 241793017,
+      "jackpot": 75000000,
+      "firstPrizeDividend": 0,
+      "snowballName": "新年金多寶",
+      "winnersCount": 0,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/115",
+      "officialId": "2024115N",
+      "date": "2024-10-28",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        6,
+        13,
+        15,
+        36,
+        49
+      ],
+      "extra": 23,
+      "firstPrizePool": 100000000,
+      "turnover": 228601537,
+      "jackpot": 75000000,
+      "firstPrizeDividend": 33625630,
+      "snowballName": "第二輪140週年金多寶",
+      "winnersCount": 3,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/114",
+      "officialId": "2024114N",
+      "date": "2024-10-22",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        13,
+        21,
+        28,
+        30,
+        41,
+        49
+      ],
+      "extra": 3,
+      "firstPrizePool": 70000000,
+      "turnover": 140896033,
+      "jackpot": 50000000,
+      "firstPrizeDividend": 0,
+      "snowballName": "第一輪140週年金多寶",
+      "winnersCount": 0,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/109",
+      "officialId": "2024109N",
+      "date": "2024-10-08",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        10,
+        16,
+        24,
+        32,
+        37,
+        40
+      ],
+      "extra": 19,
+      "firstPrizePool": 100000000,
+      "turnover": 269825272,
+      "jackpot": 80000000,
+      "firstPrizeDividend": 30972690,
+      "snowballName": "國慶金多寶(第二輪)",
+      "winnersCount": 3.5,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/108",
+      "officialId": "2024108N",
+      "date": "2024-10-02",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        8,
+        15,
+        21,
+        32,
+        43,
+        47
+      ],
+      "extra": 41,
+      "firstPrizePool": 75000000,
+      "turnover": 168741399,
+      "jackpot": 55000000,
+      "firstPrizeDividend": 0,
+      "snowballName": "國慶金多寶(第一輪)",
+      "winnersCount": 0,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/103",
+      "officialId": "2024103N",
+      "date": "2024-09-17",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        5,
+        18,
+        21,
+        24,
+        27,
+        44
+      ],
+      "extra": 10,
+      "firstPrizePool": 80000000,
+      "turnover": 184377147,
+      "jackpot": 55000000,
+      "firstPrizeDividend": 50366360,
+      "snowballName": "中秋金多寶",
+      "winnersCount": 1.5,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/084",
+      "officialId": "2024084N",
+      "date": "2024-07-30",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        6,
+        7,
+        17,
+        20,
+        21,
+        25
+      ],
+      "extra": 26,
+      "firstPrizePool": 53958806,
+      "turnover": 117186138,
+      "jackpot": 38000000,
+      "firstPrizeDividend": 49808800,
+      "snowballName": "暑期金多寶",
+      "winnersCount": 1,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/065",
+      "officialId": "2024065N",
+      "date": "2024-06-09",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        6,
+        9,
+        12,
+        17,
+        19,
+        42
+      ],
+      "extra": 13,
+      "firstPrizePool": 57254069,
+      "turnover": 141383379,
+      "jackpot": 38000000,
+      "firstPrizeDividend": 0,
+      "snowballName": "端午金多寶",
+      "winnersCount": 0,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/036",
+      "officialId": "2024036N",
+      "date": "2024-03-30",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        2,
+        6,
+        18,
+        22,
+        36,
+        39
+      ],
+      "extra": 21,
+      "firstPrizePool": 41424107,
+      "turnover": 83887661,
+      "jackpot": 30000000,
+      "firstPrizeDividend": 41051450,
+      "snowballName": "復活節金多寶",
+      "winnersCount": 0.5,
+      "source": "hkjc-graphql"
+    },
+    {
+      "id": "24/017",
+      "officialId": "2024017N",
+      "date": "2024-02-14",
+      "drawTime": "21:30 HKT",
+      "numbers": [
+        10,
+        12,
+        13,
+        24,
+        25,
+        48
+      ],
+      "extra": 15,
+      "firstPrizePool": 124713105,
+      "turnover": 291614875,
+      "jackpot": 85000000,
+      "firstPrizeDividend": 82413940,
+      "snowballName": "新春金多寶",
+      "winnersCount": 1.5,
+      "source": "hkjc-graphql"
     }
   ],
   "backtestSeed": [
@@ -3177,5 +3595,7 @@
     }
   ],
   "sourceUrl": "https://bet.hkjc.com/en/marksix",
-  "meta": {}
+  "meta": {
+    "lastNotifiedKey": "27/001 SBD:128000000"
+  }
 }
