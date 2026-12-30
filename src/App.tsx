@@ -25,12 +25,32 @@ import type {
   UpcomingDrawInfo,
 } from './types/marksix'
 import { calculateMetaphysics } from './utils/metaphysics'
+import {
+  computeAiStatisticalForecast,
+  DEFAULT_AI_WEIGHTS,
+  type AiForecastWeights,
+  type AiWindowOption,
+} from './utils/aiForecast'
 import { mergeDraws } from './utils/stats'
 
 const DRAWS_OVERRIDE_KEY = 'marksix_oracle_custom_draws_v2'
 const BACKTESTS_KEY = 'marksix_oracle_backtests_v2'
 const UPCOMING_KEY = 'marksix_oracle_upcoming_v2'
 const ASTRA_LAST_KEY = 'marksix_oracle_astra_last_v2'
+
+function fmtHktClock(isoOrDate: Date | string): string {
+  const d = typeof isoOrDate === 'string' ? new Date(isoOrDate) : isoOrDate
+  if (Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat('zh-HK', {
+    timeZone: 'Asia/Hong_Kong',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(d)
+}
 
 export function App() {
   const [activeTab, setActiveTab] = useState<MainTab>('jackpot')
@@ -54,6 +74,10 @@ export function App() {
     }
   })
 
+  // AI Statistical Forecast state
+  const [aiWindow, setAiWindow] = useState<AiWindowOption>('all')
+  const [aiWeights, setAiWeights] = useState<AiForecastWeights>(DEFAULT_AI_WEIGHTS)
+
   // Metaphysics interactive date/time & birth year state
   const [metaDate, setMetaDate] = useState('2027-01-02')
   const [metaTime, setMetaTime] = useState('21:30')
@@ -65,9 +89,12 @@ export function App() {
     silent = false
   ) => {
     setSyncingHkjc(true)
-    if (!silent) setSyncStatus(null)
+    if (!silent) {
+      setSyncStatus({ ok: true, text: '正在連線香港賽馬會官方 GraphQL API...' })
+    }
     try {
       const live = await fetchLiveHkjcData(telegramConfig.threshold)
+      const nowLabel = fmtHktClock(new Date())
       if (live.draws.length > 0) {
         const merged = mergeDraws(baseDraws ?? draws, live.draws)
         setDraws(merged)
@@ -84,23 +111,47 @@ export function App() {
       }
       if (!silent) {
         setSyncStatus({
-          ok: true,
-          text: live.upcoming
-            ? `已同步 HKJC 官方最新數據：下期 ${live.upcoming.id}（${live.upcoming.date}）`
-            : `已同步最新 ${live.draws.length} 期 HKJC 開獎結果`,
+          ok: !live.partialWarning,
+          text: live.partialWarning
+            ? `${live.partialWarning}（${nowLabel} HKT）`
+            : live.upcoming
+            ? `已即時同步 HKJC（${nowLabel} HKT）：下期 ${live.upcoming.id}（${live.upcoming.date}），最新開獎共 ${Math.max(live.draws.length, (baseDraws ?? draws).length)} 期。`
+            : `已同步最新 ${live.draws.length} 期 HKJC 開獎結果（${nowLabel} HKT）。`,
         })
-        window.setTimeout(() => setSyncStatus(null), 4000)
       }
     } catch (err) {
+      // Fallback: reload latest committed JSON snapshot (updated automatically by GitHub Actions)
+      try {
+        const fallbackRes = await fetch(`./data/marksix_history.json?t=${Date.now()}`, {
+          cache: 'no-store',
+        })
+        if (fallbackRes.ok) {
+          const ds = (await fallbackRes.json()) as MarkSixDataset
+          const merged = mergeDraws(baseDraws ?? draws, ds.draws)
+          setDraws(merged)
+          setUpcoming(ds.upcoming)
+          setMetaDate(ds.upcoming.date)
+          setMetaTime(ds.upcoming.time)
+          if (!silent) {
+            const msg = err instanceof Error ? err.message : '網路連線受限'
+            setSyncStatus({
+              ok: false,
+              text: `目前瀏覽器無法直連 HKJC（${msg}），已改由存檔快照重新載入最新 ${ds.upcoming.id}（${ds.upcoming.date}）及 ${merged.length} 期紀錄。若在獨立網址部署（Vercel/Cloudflare Pages），可直連 HKJC。`,
+            })
+          }
+          return
+        }
+      } catch {
+        // Ignore secondary fallback error
+      }
       if (!silent) {
         setSyncStatus({
           ok: false,
           text:
             err instanceof Error
-              ? `暫時未能連線 HKJC（${err.message}），正顯示已驗證存檔數據。`
-              : '暫時未能連線 HKJC，正顯示已驗證存檔數據。',
+              ? `未能連線 HKJC（${err.message}），可能是瀏覽器預覽沙盒阻擋外部請求。目前仍顯示已驗證之 2026 官方存檔數據。`
+              : '未能連線 HKJC，目前仍顯示已驗證之 2026 官方存檔數據。',
         })
-        window.setTimeout(() => setSyncStatus(null), 4500)
       }
     } finally {
       setSyncingHkjc(false)
@@ -163,10 +214,21 @@ export function App() {
     void loadSeedDataset()
   }, [])
 
-  // Precompute current metaphysics reading so Telegram preview always has up-to-date picks
+  // Precompute current metaphysics reading & AI statistical forecast over real HKJC history
   const metaReading = useMemo(
     () => calculateMetaphysics(metaDate, metaTime, birthYear.trim() ? Number(birthYear) : null),
     [metaDate, metaTime, birthYear]
+  )
+
+  const aiForecast = useMemo(
+    () =>
+      computeAiStatisticalForecast(
+        draws,
+        upcoming?.id || '27/001 SBD',
+        aiWindow,
+        aiWeights
+      ),
+    [draws, upcoming?.id, aiWindow, aiWeights]
   )
 
   const handleAddDraw = (newDraw: MarkSixDraw) => {
@@ -270,14 +332,15 @@ export function App() {
             latestDraw={draws[0]}
             telegramConfig={telegramConfig}
             onUpdateTelegramConfig={handleUpdateTelegramConfig}
-            astraMain={latestAstra?.predictedMain}
-            astraExtra={latestAstra?.predictedExtra}
+            astraMain={latestAstra?.predictedMain ?? aiForecast.primaryCombo.main}
+            astraExtra={latestAstra?.predictedExtra ?? aiForecast.primaryCombo.extra}
             metaMain={metaReading.recommendedMain}
             metaExtra={metaReading.recommendedExtra}
             onNavigateTab={setActiveTab}
             syncingHkjc={syncingHkjc}
             syncStatus={syncStatus}
             onSyncHkjc={() => void syncWithHkjcLive(draws, backtests, false)}
+            aiForecast={aiForecast}
           />
         )}
 
@@ -301,6 +364,11 @@ export function App() {
             onAddBacktest={handleAddBacktest}
             onDeleteBacktest={handleDeleteBacktest}
             onOpenSettings={() => setSettingsOpen(true)}
+            aiForecast={aiForecast}
+            aiWindow={aiWindow}
+            onChangeAiWindow={setAiWindow}
+            aiWeights={aiWeights}
+            onChangeAiWeights={setAiWeights}
           />
         )}
 

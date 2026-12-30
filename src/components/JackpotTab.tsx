@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Cpu,
   ExternalLink,
   KeyRound,
   RefreshCw,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import type { MainTab, MarkSixDraw, TelegramConfig, UpcomingDrawInfo } from '../types/marksix'
+import type { AiStatisticalForecast } from '../utils/aiForecast'
 import {
   buildTelegramMessage,
   GITHUB_SECRETS_GUIDE,
@@ -38,6 +40,7 @@ interface JackpotTabProps {
   syncingHkjc?: boolean
   syncStatus?: { ok: boolean; text: string } | null
   onSyncHkjc?: () => void
+  aiForecast?: AiStatisticalForecast
 }
 
 function getCountdown(dateStr: string, timeStr: string) {
@@ -63,6 +66,7 @@ export function JackpotTab({
   syncingHkjc = false,
   syncStatus = null,
   onSyncHkjc,
+  aiForecast,
 }: JackpotTabProps) {
   const [countdown, setCountdown] = useState(() => getCountdown(upcoming.date, upcoming.time))
   const [copiedKey, setCopiedKey] = useState<'msg' | 'guide' | null>(null)
@@ -340,6 +344,57 @@ export function JackpotTab({
           </div>
         </div>
       </section>
+
+      {/* AI Statistical Forecast Quick Card */}
+      {aiForecast && (
+        <section className="surface-panel p-5 sm:p-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-gold-300">
+                <Cpu className="h-4 w-4" />
+                <span>AI 統計預測下期號碼 · {upcoming.id}</span>
+                <span className="rounded-md border border-gold-500/25 bg-gold-500/10 px-2 py-0.5 font-mono text-[10px] text-gold-200">
+                  綜合 {aiForecast.primaryCombo.avgScore} 分
+                </span>
+              </div>
+              <p className="text-xs text-slate-400">
+                根據真實 {aiForecast.windowSize} 期 HKJC 數據（熱度動能＋遺漏 Z 值＋共現網絡＋波色均衡）自動計算。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {aiForecast.primaryCombo.main.map((n) => (
+                <MarkSixBall key={n} number={n} size="md" />
+              ))}
+              <span className="px-0.5 text-sm font-bold text-slate-500">+</span>
+              <MarkSixBall number={aiForecast.primaryCombo.extra} size="md" isExtra />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigateTab('astra')}
+              className="btn-secondary shrink-0 border-gold-500/25 text-xs text-gold-200 hover:bg-gold-500/10"
+            >
+              微調權重 / 3 套策略
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="mt-3.5 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400 border-t border-white/[0.05] pt-3">
+            <span>總和：{aiForecast.primaryCombo.sum}</span>
+            <span>·</span>
+            <span>單雙：{aiForecast.primaryCombo.oddCount}:{6 - aiForecast.primaryCombo.oddCount}</span>
+            <span>·</span>
+            <span>大小：{aiForecast.primaryCombo.bigCount}:{6 - aiForecast.primaryCombo.bigCount}</span>
+            <span>·</span>
+            <span>
+              波色：紅{aiForecast.primaryCombo.waveSplit.red} 藍{aiForecast.primaryCombo.waveSplit.blue} 綠{aiForecast.primaryCombo.waveSplit.green}
+            </span>
+            <span className="ml-auto font-sans text-slate-500">
+              上次更新：{upcoming.lastUpdated.replace('T', ' ').slice(0, 16)} UTC
+            </span>
+          </div>
+        </section>
+      )}
 
       {/* Main Grid: Telegram Config & Message Preview */}
       <div className="grid gap-6 lg:grid-cols-12">

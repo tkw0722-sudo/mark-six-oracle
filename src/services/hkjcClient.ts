@@ -172,6 +172,11 @@ async function postHkjc(variables: Record<string, unknown>): Promise<RawHkjcDraw
     }
     if (json.errors?.length) throw new Error(json.errors[0].message || 'HKJC GraphQL error')
     return json.data?.lotteryDraws || []
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error('連線 HKJC 逾時（12 秒）')
+    }
+    throw err
   } finally {
     window.clearTimeout(timer)
   }
@@ -180,16 +185,25 @@ async function postHkjc(variables: Record<string, unknown>): Promise<RawHkjcDraw
 /**
  * Fetches live official upcoming draw (next draw date, stop-selling time, snowball,
  * live turnover & estimated 1st Division Prize) + latest completed draws directly
- * from HKJC's CORS-enabled GraphQL API.
+ * from HKJC's CORS-enabled GraphQL API using resilient Promise.allSettled handling.
  */
 export async function fetchLiveHkjcData(threshold = 30_000_000): Promise<{
   upcoming: UpcomingDrawInfo | null
   draws: MarkSixDraw[]
+  partialWarning?: string
 }> {
-  const [activeRaw, recentRaw] = await Promise.all([
+  const [activeRes, recentRes] = await Promise.allSettled([
     postHkjc({}),
     postHkjc({ lastNDraw: 60 }),
   ])
+
+  const activeRaw = activeRes.status === 'fulfilled' ? activeRes.value : []
+  const recentRaw = recentRes.status === 'fulfilled' ? recentRes.value : []
+
+  if (activeRes.status === 'rejected' && recentRes.status === 'rejected') {
+    const reason = activeRes.reason instanceof Error ? activeRes.reason.message : 'Failed to fetch'
+    throw new Error(reason)
+  }
 
   const openDrawRaw = activeRaw.find((d) => d.status !== 'Result')
   const upcoming = openDrawRaw ? normalizeUpcoming(openDrawRaw, threshold) : null
@@ -202,5 +216,13 @@ export async function fetchLiveHkjcData(threshold = 30_000_000): Promise<{
   const draws = Array.from(map.values()).sort(
     (a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)
   )
-  return { upcoming, draws }
+
+  const partialWarning =
+    activeRes.status === 'rejected'
+      ? '已更新歷史結果，但未能取得下期頭獎資訊。'
+      : recentRes.status === 'rejected'
+      ? '已更新下期頭獎資訊，但未能更新近 60 期結果。'
+      : undefined
+
+  return { upcoming, draws, partialWarning }
 }

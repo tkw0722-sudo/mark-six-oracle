@@ -3,6 +3,7 @@ import {
   BookmarkPlus,
   BrainCircuit,
   CheckCircle2,
+  Cpu,
   Film,
   ImagePlus,
   Link2,
@@ -34,7 +35,9 @@ import type {
   VideoFrameMeta,
 } from '../types/marksix'
 import { runAstraAnalysis, summarizeBacktests } from '../services/astraClient'
+import type { AiForecastWeights, AiStatisticalForecast, AiWindowOption } from '../utils/aiForecast'
 import { formatShortDate, padBall, RANDOM_BASELINE_MAIN_HITS } from '../utils/marksixConstants'
+import { AiForecastPanel } from './AiForecastPanel'
 import { MarkSixBall } from './MarkSixBall'
 
 interface AstraTabProps {
@@ -47,6 +50,11 @@ interface AstraTabProps {
   onAddBacktest: (record: BacktestRecord) => void
   onDeleteBacktest: (id: string) => void
   onOpenSettings: () => void
+  aiForecast: AiStatisticalForecast
+  aiWindow: AiWindowOption
+  onChangeAiWindow: (w: AiWindowOption) => void
+  aiWeights: AiForecastWeights
+  onChangeAiWeights: (w: AiForecastWeights) => void
 }
 
 export function AstraTab({
@@ -59,7 +67,13 @@ export function AstraTab({
   onAddBacktest,
   onDeleteBacktest,
   onOpenSettings,
+  aiForecast,
+  aiWindow,
+  onChangeAiWindow,
+  aiWeights,
+  onChangeAiWeights,
 }: AstraTabProps) {
+  const [subMode, setSubMode] = useState<'stats' | 'video'>('stats')
   const [videoUrl, setVideoUrl] = useState('')
   const [machineSetNote, setMachineSetNote] = useState('攪珠機 B 組 / 黃色膠球套裝 #3')
   const [transcriptNotes, setTranscriptNotes] = useState(
@@ -194,16 +208,61 @@ export function AstraTab({
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          className="btn-secondary shrink-0 py-2 text-xs"
-        >
-          <Settings2 className="h-3.5 w-3.5" />
-          設定 API Endpoint
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex rounded-xl border border-white/[0.08] bg-obsidian-950 p-1">
+            <button
+              id="astra-mode-stats-btn"
+              type="button"
+              onClick={() => setSubMode('stats')}
+              className={[
+                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all',
+                subMode === 'stats'
+                  ? 'bg-gold-500/20 text-gold-200 border border-gold-500/35'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent',
+              ].join(' ')}
+            >
+              <Cpu className="h-3.5 w-3.5" />
+              AI 統計預測
+            </button>
+            <button
+              id="astra-mode-video-btn"
+              type="button"
+              onClick={() => setSubMode('video')}
+              className={[
+                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all',
+                subMode === 'video'
+                  ? 'bg-gold-500/20 text-gold-200 border border-gold-500/35'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent',
+              ].join(' ')}
+            >
+              <BrainCircuit className="h-3.5 w-3.5" />
+              影片分析
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            className="btn-secondary py-2 text-xs"
+          >
+            <Settings2 className="h-3.5 w-3.5" />
+            API 設定
+          </button>
+        </div>
       </section>
 
+      {subMode === 'stats' ? (
+        <AiForecastPanel
+          upcoming={upcoming}
+          forecast={aiForecast}
+          windowOpt={aiWindow}
+          onChangeWindow={onChangeAiWindow}
+          weights={aiWeights}
+          onChangeWeights={onChangeAiWeights}
+          onLockCombo={onAddBacktest}
+          totalDrawsCount={draws.length}
+        />
+      ) : (
+      <>
       {/* Main Split: Video Input + Analysis Output */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Input Workspace */}
@@ -439,6 +498,8 @@ export function AstraTab({
           )}
         </section>
       </div>
+      </>
+      )}
 
       {/* Self-Backtesting Tracker Section */}
       <section className="space-y-5 pt-2">
