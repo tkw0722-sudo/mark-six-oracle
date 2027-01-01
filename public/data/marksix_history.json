@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:44:30.948Z",
+  "updatedAt": "2027-01-01T18:36:36.195Z",
   "upcoming": {
     "id": "27/001 SBD",
     "officialId": "20271N",
@@ -8,10 +8,10 @@
     "stopSellingTime": "21:15",
     "estimatedFirstPrize": 128000000,
     "jackpotAmount": 95000000,
-    "turnover": 126604115,
+    "turnover": 149475805,
     "snowballName": "新年金多寶",
     "note": "HKJC 官方估計頭獎基金達 HK$128,000,000（已突破 3,000 萬 門檻）。",
-    "lastUpdated": "2027-01-01T08:44:30.947Z",
+    "lastUpdated": "2027-01-01T18:36:36.193Z",
     "dataSource": "live-api"
   },
   "draws": [
